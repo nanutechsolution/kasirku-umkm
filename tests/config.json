@@ -1,0 +1,16 @@
+{
+  "app_name": "KasirKu UMKM",
+  "entity": {
+    "key": "produk",
+    "text_field": "nama",
+    "create_fields": {
+      "nama": "Produk Uji",
+      "kategori_id": "1",
+      "harga_beli": "1000",
+      "harga_jual": "2000",
+      "stok": "10",
+      "satuan": "Pcs",
+      "status": "Aktif"
+    }
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "about": {
+    "description": "KasirKu UMKM adalah aplikasi kasir (point of sale) berbasis web untuk warung, toko kelontong, dan UMKM kuliner. Kasir mencatat penjualan lewat halaman kasir dengan keranjang belanja, stok produk berkurang otomatis, struk dapat dicetak, dan pemilik melihat omzet serta produk terlaris lewat laporan penjualan.",
+    "background": "Banyak warung dan toko kecil masih mencatat penjualan di buku tulis, sehingga stok dan omzet harian sulit diketahui dengan cepat. KasirKu menggantikan buku catatan itu dengan pencatatan digital yang ringan dan dapat dijalankan dari satu komputer atau laptop toko tanpa internet dan tanpa berlangganan.",
+    "target": "Pemilik dan karyawan warung makan, toko kelontong, kedai kopi, toko snack, dan UMKM ritel yang ingin kasir digital sederhana.",
+    "features": [
+      "Halaman kasir (POS) dengan keranjang belanja interaktif: tambah/kurangi jumlah, hitung total dan kembalian otomatis.",
+      "Stok produk berkurang otomatis setiap transaksi tersimpan dan menolak penjualan bila stok tidak mencukupi.",
+      "Struk belanja yang dapat dicetak dari browser untuk diberikan kepada pembeli.",
+      "Master data kategori produk, produk (harga beli, harga jual, stok, satuan, status), dan pelanggan.",
+      "Dashboard pemilik: omzet hari ini, jumlah transaksi, produk aktif, dan peringatan stok menipis.",
+      "Laporan penjualan: omzet 7 hari terakhir dan daftar produk terlaris.",
+      "Login dengan peran Pemilik/Admin dan Kasir; proteksi CSRF dan kata sandi ter-hash."
+    ],
+    "workflows": [
+      [
+        "Menjual di kasir",
+        "Buka menu Kasir / POS, klik produk untuk memasukkannya ke keranjang, atur jumlah dengan tombol − / +, pilih pelanggan bila perlu, isi uang bayar, lalu klik Simpan Transaksi. Struk tampil dan siap dicetak; kembalian tertera pada struk."
+      ],
+      [
+        "Melihat kinerja toko",
+        "Buka Dashboard untuk omzet hari ini dan stok menipis, lalu menu Laporan untuk tren omzet 7 hari dan produk terlaris."
+      ],
+      [
+        "Menambah produk baru",
+        "Buka menu Produk, klik Tambah Produk, isi nama, kategori, harga beli/jual, stok awal, satuan, dan status Aktif, lalu Simpan."
+      ]
+    ],
+    "limitations": "Metode pembayaran yang dicatat saat ini tunai. Kembalian dan total dihitung otomatis dari nominal bayar yang diinput kasir."
+  },
+  "app": {
+    "name": "KasirKu UMKM",
+    "tagline": "Kasir digital untuk warung, toko, dan UMKM",
+    "accent": "#0e7c61",
+    "accent2": "#0a5c48",
+    "roles": {
+      "admin": "Pemilik / Admin",
+      "kasir": "Kasir"
+    }
+  },
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "name": "Pemilik Toko",
+      "role": "admin"
+    },
+    {
+      "username": "staff",
+      "password": "staff123",
+      "name": "Sari Kasir",
+      "role": "kasir"
+    }
+  ],
+  "menu_extra": [
+    {
+      "key": "kasir",
+      "label": "Kasir / POS",
+      "url": "?r=custom&c=kasir"
+    },
+    {
+      "key": "riwayat",
+      "label": "Riwayat Transaksi",
+      "url": "?r=custom&c=riwayat"
+    }
+  ],
+  "entities": {
+    "kategori": {
+      "label": "Kategori Produk",
+      "singular": "Kategori",
+      "table": "kategori",
+      "desc": "Pengelompokan produk agar mudah dicari dan dilaporkan.",
+      "search": [
+        "nama"
+      ],
+      "columns": [
+        "nama",
+        "keterangan"
+      ],
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama Kategori",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "keterangan",
+          "label": "Keterangan",
+          "type": "textarea"
+        }
+      ]
+    },
+    "produk": {
+      "label": "Produk",
+      "singular": "Produk",
+      "table": "produk",
+      "desc": "Barang dagangan beserta harga dan stok. Stok berkurang otomatis saat penjualan.",
+      "search": [
+        "nama"
+      ],
+      "columns": [
+        "nama",
+        "kategori_id",
+        "harga_beli",
+        "harga_jual",
+        "stok",
+        "status"
+      ],
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama Produk",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "kategori_id",
+          "label": "Kategori",
+          "type": "ref",
+          "ref": "kategori",
+          "ref_label": "nama",
+          "required": true
+        },
+        {
+          "name": "harga_beli",
+          "label": "Harga Beli (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "name": "harga_jual",
+          "label": "Harga Jual (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "name": "stok",
+          "label": "Stok",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "satuan",
+          "label": "Satuan",
+          "type": "text",
+          "default": "Pcs"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "options",
+          "options": [
+            [
+              "Aktif",
+              "Aktif"
+            ],
+            [
+              "Habis",
+              "Habis"
+            ],
+            [
+              "Nonaktif",
+              "Nonaktif"
+            ]
+          ],
+          "default": "Aktif",
+          "required": true
+        }
+      ]
+    },
+    "pelanggan": {
+      "label": "Pelanggan",
+      "singular": "Pelanggan",
+      "table": "pelanggan",
+      "desc": "Pelanggan tetap toko untuk dicatat pada setiap transaksi.",
+      "search": [
+        "nama",
+        "telepon"
+      ],
+      "columns": [
+        "nama",
+        "telepon",
+        "alamat"
+      ],
+      "fields": [
+        {
+          "name": "nama",
+          "label": "Nama Pelanggan",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "telepon",
+          "label": "No. Telepon / WA",
+          "type": "text"
+        },
+        {
+          "name": "alamat",
+          "label": "Alamat",
+          "type": "textarea"
+        }
+      ]
+    }
+  },
+  "extra_schema": [
+    "CREATE TABLE IF NOT EXISTS transaksi (id INTEGER PRIMARY KEY AUTOINCREMENT, kode TEXT UNIQUE NOT NULL, pelanggan_id INTEGER REFERENCES pelanggan(id), subtotal INTEGER NOT NULL, bayar INTEGER NOT NULL, kembalian INTEGER NOT NULL, metode TEXT DEFAULT 'Tunai', kasir_nama TEXT, created_at TEXT DEFAULT (datetime('now','localtime')))",
+    "CREATE TABLE IF NOT EXISTS detail_transaksi (id INTEGER PRIMARY KEY AUTOINCREMENT, transaksi_id INTEGER NOT NULL REFERENCES transaksi(id), produk_id INTEGER REFERENCES produk(id), nama_produk TEXT NOT NULL, harga INTEGER NOT NULL, qty INTEGER NOT NULL, subtotal INTEGER NOT NULL, created_at TEXT DEFAULT (datetime('now','localtime')))"
+  ],
+  "seed": {
+    "kategori": [
+      {
+        "nama": "Makanan",
+        "keterangan": "Makanan siap santap dan lauk"
+      },
+      {
+        "nama": "Minuman",
+        "keterangan": "Minuman botol, kemasan, dan seduh"
+      },
+      {
+        "nama": "Snack & Roti",
+        "keterangan": "Camilan dan roti"
+      },
+      {
+        "nama": "Kebutuhan Harian",
+        "keterangan": "Sembako dan keperluan rumah"
+      }
+    ],
+    "produk": [
+      {
+        "nama": "Nasi Bungkus Ayam",
+        "kategori_id": 1,
+        "harga_beli": 8000,
+        "harga_jual": 15000,
+        "stok": 24,
+        "satuan": "Bungkus",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Es Teh Manis Botol",
+        "kategori_id": 2,
+        "harga_beli": 3000,
+        "harga_jual": 5000,
+        "stok": 48,
+        "satuan": "Botol",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Kopi Hitam Sachet",
+        "kategori_id": 2,
+        "harga_beli": 1500,
+        "harga_jual": 3000,
+        "stok": 120,
+        "satuan": "Sachet",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Roti Manis Cokelat",
+        "kategori_id": 3,
+        "harga_beli": 4000,
+        "harga_jual": 7000,
+        "stok": 4,
+        "satuan": "Pcs",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Keripik Singkong Balado",
+        "kategori_id": 3,
+        "harga_beli": 6000,
+        "harga_jual": 10000,
+        "stok": 30,
+        "satuan": "Bungkus",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Beras Premium 5kg",
+        "kategori_id": 4,
+        "harga_beli": 62000,
+        "harga_jual": 75000,
+        "stok": 15,
+        "satuan": "Karung",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Minyak Goreng 1L",
+        "kategori_id": 4,
+        "harga_beli": 16000,
+        "harga_jual": 19500,
+        "stok": 2,
+        "satuan": "Pouch",
+        "status": "Aktif"
+      },
+      {
+        "nama": "Air Mineral 600ml",
+        "kategori_id": 2,
+        "harga_beli": 2500,
+        "harga_jual": 4000,
+        "stok": 60,
+        "satuan": "Botol",
+        "status": "Aktif"
+      }
+    ],
+    "pelanggan": [
+      {
+        "nama": "Bu Ratna",
+        "telepon": "081234567890",
+        "alamat": "Jl. Melati No. 8"
+      },
+      {
+        "nama": "Pak Budi Santoso",
+        "telepon": "081298765432",
+        "alamat": "Jl. Kenanga No. 21"
+      },
+      {
+        "nama": "Kantin Sekolah Ceria",
+        "telepon": "081377788899",
+        "alamat": "Jl. Pendidikan No. 3"
+      }
+    ],
+    "transaksi": [
+      {
+        "kode": "TRX-DEMO-0001",
+        "pelanggan_id": 1,
+        "subtotal": 35000,
+        "bayar": 50000,
+        "kembalian": 15000,
+        "metode": "Tunai",
+        "kasir_nama": "Sari Kasir",
+        "created_at": "2026-12-13 10:24:00"
+      },
+      {
+        "kode": "TRX-DEMO-0002",
+        "pelanggan_id": null,
+        "subtotal": 27000,
+        "bayar": 30000,
+        "kembalian": 3000,
+        "metode": "Tunai",
+        "kasir_nama": "Sari Kasir",
+        "created_at": "2026-12-13 11:02:00"
+      }
+    ],
+    "detail_transaksi": [
+      {
+        "transaksi_id": 1,
+        "produk_id": 1,
+        "nama_produk": "Nasi Bungkus Ayam",
+        "harga": 15000,
+        "qty": 2,
+        "subtotal": 30000
+      },
+      {
+        "transaksi_id": 1,
+        "produk_id": 2,
+        "nama_produk": "Es Teh Manis Botol",
+        "harga": 5000,
+        "qty": 1,
+        "subtotal": 5000
+      },
+      {
+        "transaksi_id": 2,
+        "produk_id": 5,
+        "nama_produk": "Keripik Singkong Balado",
+        "harga": 10000,
+        "qty": 2,
+        "subtotal": 20000
+      },
+      {
+        "transaksi_id": 2,
+        "produk_id": 3,
+        "nama_produk": "Kopi Hitam Sachet",
+        "harga": 3000,
+        "qty": 2,
+        "subtotal": 6000
+      },
+      {
+        "transaksi_id": 2,
+        "produk_id": 3,
+        "nama_produk": "Kopi Hitam Sachet",
+        "harga": 3000,
+        "qty": 1,
+        "subtotal": 3000
+      }
+    ]
+  },
+  "test_config": {
+    "app_name": "KasirKu UMKM",
+    "entity": {
+      "key": "produk",
+      "text_field": "nama",
+      "create_fields": {
+        "nama": "Produk Uji",
+        "kategori_id": "1",
+        "harga_beli": "1000",
+        "harga_jual": "2000",
+        "stok": "10",
+        "satuan": "Pcs",
+        "status": "Aktif"
+      }
+    }
+  }
+}
