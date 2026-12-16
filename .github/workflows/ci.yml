@@ -17,7 +17,7 @@ jobs:
           php-version: '8.4'
           extensions: pdo_sqlite, sqlite3, mbstring
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Lint PHP
