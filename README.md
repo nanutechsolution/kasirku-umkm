@@ -1,3 +1,9 @@
+<p align="center">
+  <img alt="CI" src="https://github.com/nanutechsolution/kasirku-umkm/actions/workflows/ci.yml/badge.svg"> <img alt="PHP" src="https://img.shields.io/badge/PHP-8.4-777BB4?style=flat-square&logo=php&logoColor=white"> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-4479A1?style=flat-square&logo=sqlite&logoColor=white"> <img alt="License" src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square">
+  <a href="https://wa.me/6287750124895"><img alt="Konsultasi WhatsApp" src="https://img.shields.io/badge/Konsultasi-WhatsApp%20%2B62%20877%205012%204895-25D366?style=flat-square&logo=whatsapp&logoColor=white"></a>
+  <a href="https://github.com/nanutechsolution/nanutechsolution.github.io"><img alt="Katalog Produk" src="https://img.shields.io/badge/Katalog-Produk%20PT%20Nanu%20Tech%20Solution-0969da?style=flat-square"></a>
+</p>
+
 # KasirKu UMKM
 
 > Kasir digital untuk warung, toko, dan UMKM
@@ -265,3 +271,16 @@ database/             app.sqlite (dibuat otomatis, tidak di-commit)
 ## Lisensi
 
 Penggunaan dan modifikasi bebas untuk keperluan internal dan pengembangan lanjutan. Sertakan atribusi bila didistribusikan ulang.
+
+---
+
+## Konsultasi & Implementasi
+
+Produk ini dikembangkan dan didukung oleh **PT Nanu Tech Solution** (Sumba, NTT).
+Untuk kebutuhan **implementasi di institusi Anda, pelatihan pengguna, pendampingan deployment**, atau pengembangan lanjutan:
+
+- **WhatsApp:** [+62 877-5012-4895](https://wa.me/6287750124895)
+- **Email:** ranusate151126@gmail.com
+- **Website:** [nanutechsolution.com](https://nanutechsolution.com)
+- **Katalog produk:** [github.com/nanutechsolution/nanutechsolution.github.io](https://github.com/nanutechsolution/nanutechsolution.github.io)
+
